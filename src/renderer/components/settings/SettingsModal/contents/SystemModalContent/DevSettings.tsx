@@ -11,6 +11,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR, { mutate } from 'swr';
 import PreferenceRow from './PreferenceRow';
+import StudioappRuntimeControl from './StudioappRuntimeControl';
 
 /**
  * Developer Settings Component
@@ -306,6 +307,8 @@ const DevSettings: React.FC = () => {
           )}
         </div>
       </div>
+
+      <StudioappRuntimeControl />
     </div>
   );
 };
