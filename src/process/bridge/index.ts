@@ -33,6 +33,7 @@ import { initTaskBridge } from './taskBridge';
 import { initUpdateBridge } from './updateBridge';
 import { initWebuiBridge } from './webuiBridge';
 import { initSystemSettingsBridge } from './systemSettingsBridge';
+import { initStudioappRuntimeBridge } from './studioappRuntimeBridge';
 import { initWindowControlsBridge } from './windowControlsBridge';
 import { initNotificationBridge } from './notificationBridge';
 import { initPptPreviewBridge } from './pptPreviewBridge';
@@ -83,6 +84,7 @@ export function initAllBridges(deps: BridgeDependencies): void {
   initExtensionsBridge(deps.conversationRepo, deps.workerTaskManager);
   initCronBridge();
   initSystemSettingsBridge();
+  initStudioappRuntimeBridge();
   initNotificationBridge();
   initTaskBridge(deps.workerTaskManager);
   initStarOfficeBridge();
@@ -131,6 +133,7 @@ export {
   initShellBridge,
   initSpeechToTextBridge,
   initStarOfficeBridge,
+  initStudioappRuntimeBridge,
   initSystemSettingsBridge,
   initTaskBridge,
   initUpdateBridge,
