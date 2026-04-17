@@ -734,6 +734,43 @@ export const systemSettings = {
   setCommandQueueEnabled: bridge.buildProvider<void, { enabled: boolean }>('system-settings:set-command-queue-enabled'),
 };
 
+export type IStudioappRuntimeState = 'idle' | 'starting' | 'running' | 'stopping' | 'stopped' | 'error' | 'unknown';
+
+export type IStudioappRuntimeHealthcheckResult = {
+  ok: boolean;
+  checkedAt: number;
+  endpoint: string;
+  statusCode: number | null;
+  latencyMs: number | null;
+  detail: string | null;
+};
+
+export type IStudioappRuntimeError = {
+  code: string | null;
+  message: string;
+  recoverable: boolean;
+  cause: string | null;
+};
+
+export type IStudioappRuntimeStatus = {
+  state: IStudioappRuntimeState;
+  pid: number | null;
+  port: number | null;
+  baseUrl: string | null;
+  lastHealthResult: IStudioappRuntimeHealthcheckResult | null;
+  lastError: IStudioappRuntimeError | null;
+};
+
+// StudioAPP runtime control API / StudioAPP 运行时控制 API
+export const studioapp = {
+  runtime: {
+    start: bridge.buildProvider<IBridgeResponse<IStudioappRuntimeStatus>, void>('studioapp.runtime.start'),
+    status: bridge.buildProvider<IBridgeResponse<IStudioappRuntimeStatus>, void>('studioapp.runtime.status'),
+    healthcheck: bridge.buildProvider<IBridgeResponse<IStudioappRuntimeStatus>, void>('studioapp.runtime.healthcheck'),
+    stop: bridge.buildProvider<IBridgeResponse<IStudioappRuntimeStatus>, void>('studioapp.runtime.stop'),
+  },
+};
+
 // 系统通知接口 / System notification API
 export type INotificationOptions = {
   title: string;
